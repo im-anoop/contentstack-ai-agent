@@ -61,6 +61,7 @@ def validate_fields(component_fields, block_schema):
 
         field_schema = allowed_fields[field_uid]
 
+<<<<<<< HEAD
         # Convert Link fields to Contentstack's API structure.
         if field_schema.get("data_type") == "link":
 
@@ -69,6 +70,15 @@ def validate_fields(component_fields, block_schema):
                 value = {
                     "title": "",
                     "href": value
+=======
+        # Convert Link fields to Contentstack's expected structure.
+        if field_schema.get("data_type") == "link":
+
+            if isinstance(value, str):
+                value = {
+                    "title": "",
+                    "url": value
+>>>>>>> origin/main
                 }
 
             if not isinstance(value, dict):
@@ -76,6 +86,7 @@ def validate_fields(component_fields, block_schema):
                     f"Link field '{field_uid}' must be a string or object"
                 )
 
+<<<<<<< HEAD
             # Normalize the URL property to href.
             if "url" in value and "href" not in value:
                 value = {
@@ -102,6 +113,13 @@ def validate_fields(component_fields, block_schema):
                 "href": value["href"]
             }
 
+=======
+            if "url" not in value:
+                raise ValueError(
+                    f"Link field '{field_uid}' is missing its URL"
+                )
+
+>>>>>>> origin/main
         validated_fields[field_uid] = value
 
     return validated_fields
