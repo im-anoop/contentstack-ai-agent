@@ -61,6 +61,16 @@ def validate_fields(component_fields, block_schema):
 
         field_schema = allowed_fields[field_uid]
 
+<<<<<<< HEAD
+        # Convert Link fields to Contentstack's API structure.
+        if field_schema.get("data_type") == "link":
+
+            # Convert a plain URL string into a Link object.
+            if isinstance(value, str):
+                value = {
+                    "title": "",
+                    "href": value
+=======
         # Convert Link fields to Contentstack's expected structure.
         if field_schema.get("data_type") == "link":
 
@@ -68,6 +78,7 @@ def validate_fields(component_fields, block_schema):
                 value = {
                     "title": "",
                     "url": value
+>>>>>>> origin/main
                 }
 
             if not isinstance(value, dict):
@@ -75,11 +86,40 @@ def validate_fields(component_fields, block_schema):
                     f"Link field '{field_uid}' must be a string or object"
                 )
 
+<<<<<<< HEAD
+            # Normalize the URL property to href.
+            if "url" in value and "href" not in value:
+                value = {
+                    **value,
+                    "href": value["url"]
+                }
+                value.pop("url", None)
+
+            # Ensure href exists.
+            if "href" not in value:
+                raise ValueError(
+                    f"Link field '{field_uid}' is missing its href"
+                )
+
+            # Contentstack expects href to be text.
+            if not isinstance(value["href"], str):
+                raise ValueError(
+                    f"Link field '{field_uid}' href must be text"
+                )
+
+            # Keep only the supported Link properties.
+            value = {
+                "title": value.get("title", ""),
+                "href": value["href"]
+            }
+
+=======
             if "url" not in value:
                 raise ValueError(
                     f"Link field '{field_uid}' is missing its URL"
                 )
 
+>>>>>>> origin/main
         validated_fields[field_uid] = value
 
     return validated_fields
