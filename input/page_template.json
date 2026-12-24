@@ -1,0 +1,7 @@
+{
+  "page_name": "Home",
+  "components": [
+    {"component": "HeroBanner", "fields": ["title", "description", "cta_text", "cta_url"]},
+    {"component": "TextComponent", "fields": ["title", "description"]}
+  ]
+}
